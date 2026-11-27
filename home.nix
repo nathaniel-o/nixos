@@ -113,5 +113,17 @@
     })
     vscodium
     docker-compose
+    # Qtile Wayland screenshots (Print / Shift+Print / Super+Print).
+    grim
+    slurp
+    wl-clipboard
+    cursor-cli
+	(python3.withPackages (ps: with ps; [
+	  flask
+	  requests
+	  beautifulsoup4
+	  wordcloud
+	]))
   ];
 }
+

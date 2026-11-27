@@ -66,6 +66,8 @@
   # Enable the KDE Plasma Desktop Environment.
   services.displayManager.sddm.enable = true;
   services.desktopManager.plasma6.enable = true;
+  # Konsole is a Plasma optional. Qtile's terminal and scratchpad are Alacritty.
+  environment.plasma6.excludePackages = [ pkgs.kdePackages.konsole ];
   services.xserver.windowManager.qtile.enable = true;
   # Plasma's module would otherwise select itself at the login screen.
   # Plasma stays in the session menu.
@@ -122,6 +124,7 @@
   programs.i3lock.enable = true;
   security.pam.services.swaylock = { };
   environment.systemPackages = [
+    pkgs.alacritty
     pkgs.swayidle
     pkgs.swaylock
     pkgs.xss-lock
@@ -226,7 +229,19 @@ virtualisation.docker.enable = true;
     extraGroups = [ "networkmanager" "wheel" "lp" "scanner" "docker"];
   };
 
-
+  # Install tmux 
+  programs.tmux = {
+	  enable = true;
+	  clock24 = true;
+	  plugins = with pkgs; [
+	    tmuxPlugins.better-mouse-mode
+	    tmuxPlugins.sensible
+	    # Custom plugins can be added using pkgs.tmuxPlugins.mkTmuxPlugin
+	  ];
+          extraConfig = ''
+	    # Your global tmux settings here
+	  '';
+	};   
   # Install firefox.
   programs.firefox.enable = true;
   # Install Zoom
