@@ -103,12 +103,25 @@
       ];
       text = builtins.readFile ./phone-screen.sh;
     })
+    uv
+    # uv wheels (numpy/opencv/onnx) need Nix libs; plain PATH is not enough.
     (writeShellApplication {
-      name = "cursor";
+      name = "pdf2csv-tables";
+      runtimeInputs = [ uv ];
+      runtimeEnv = {
+        LD_LIBRARY_PATH = lib.makeLibraryPath [
+          stdenv.cc.cc.lib
+          zlib
+          libGL
+          glib
+          libxkbcommon
+          fontconfig
+          freetype
+          dbus
+        ];
+      };
       text = ''
-        # nixGLDefault reads /proc and builtins.currentTime, which flakes reject.
-        # This machine is Intel, so the pure Mesa/Intel wrapper is the same choice.
-        exec ${pkgs.nixgl.nixGLIntel}/bin/nixGLIntel ${pkgs.code-cursor}/bin/cursor "$@"
+        exec uvx --from pdf-to-csv-table-extractor pdf2csv-tables "$@"
       '';
     })
     vscodium
